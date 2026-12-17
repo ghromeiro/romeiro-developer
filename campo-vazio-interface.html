@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel 01 — O campo vazio · Interface fictícia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /*
+    Romeiro Digital — Reel 01 "O campo vazio"
+    Interface FICTÍCIA para gravação de tela. Não imita nenhuma plataforma real.
+    Palco fixo 1080 × 1920 (9:16), escalado para caber na janela.
+
+    Controles:
+      Espaço  → toca a abertura (cena 1) do início
+      E       → mostra a tela final (CTA)
+      1       → volta ao primeiro quadro da cena 1 (parado)
+      T       → liga/desliga os textos sobrepostos (para colocar no CapCut)
+      L       → liga/desliga o rótulo "Interface fictícia"
+  */
+  :root{
+    --grafite:#0E0F12;
+    --offwhite:#F3F1EC;
+    --tinta:#17181C;
+    --muted:#6B6E76;
+    --linha:#E3E0D8;
+    --ambar:#F2A541;
+    --azul:#2F4BFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#000;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center;font-family:"Sora",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+
+  #stage{width:1080px;height:1920px;position:relative;overflow:hidden;background:var(--grafite);transform-origin:center center;flex:none}
+
+  /* Textos sobrepostos */
+  .headline{position:absolute;left:90px;right:90px;top:250px;color:var(--offwhite);font-weight:600;font-size:76px;line-height:1.12;letter-spacing:-0.02em;z-index:5}
+  .headline em{font-style:normal;color:var(--ambar)}
+  .label{position:absolute;left:60px;right:60px;bottom:330px;text-align:center;font-family:"JetBrains Mono",monospace;font-size:34px;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:rgba(243,241,236,.78);z-index:25}
+  .hide-text .headline,.hide-text .end-copy{visibility:hidden}
+  .hide-label .label{opacity:0!important}
+
+  /* Câmera (zoom da cena 1) */
+  #camera{position:absolute;inset:0;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  #camera.zoom{transform:scale(1.12) translateY(-40px)}
+
+  /* Ficha */
+  .card{position:absolute;left:90px;right:90px;top:600px;background:var(--offwhite);border-radius:44px;padding:64px 64px 56px;color:var(--tinta);box-shadow:0 40px 120px rgba(0,0,0,.45)}
+  .card-top{display:flex;gap:32px;align-items:center;margin-bottom:44px;transition:opacity .5s}
+  .avatar{width:120px;height:120px;border-radius:30px;background:linear-gradient(135deg,#D9D4C7,#BFB8A8);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:48px;color:#fff;flex:none}
+  .name{font-size:58px;font-weight:700;letter-spacing:-0.02em;line-height:1.05}
+  .cat{font-size:32px;color:var(--muted);margin-top:10px}
+  .rows{border-top:2px solid var(--linha)}
+  .row{display:flex;align-items:center;gap:28px;padding:30px 4px;border-bottom:2px solid var(--linha);font-size:34px;position:relative;transition:opacity .5s}
+  .row svg{width:44px;height:44px;flex:none;stroke:var(--muted);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .row .k{width:190px;color:var(--muted);flex:none}
+  .row .v{flex:1;color:var(--tinta)}
+  .row .v.na{color:var(--muted)}
+  .dim .card-top,.dim .row:not(.site),.dim .actions .ghost{opacity:.35}
+
+  /* Linha "Site" */
+  .site .v{font-family:"JetBrains Mono",monospace;font-size:34px;display:flex;align-items:center;min-height:44px}
+  .site .dash{color:var(--muted)}
+  .caret{display:inline-block;width:4px;height:44px;background:var(--tinta);margin-left:6px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .ring{position:absolute;left:-22px;top:-4px;right:-22px;bottom:-4px;border:6px solid var(--ambar);border-radius:26px;pointer-events:none;clip-path:inset(0 100% 0 0 round 26px);transition:clip-path .5s cubic-bezier(.3,.7,.2,1)}
+  .ring.on{clip-path:inset(0 0 0 0 round 26px)}
+
+  /* Ações */
+  .actions{display:flex;gap:24px;margin-top:44px}
+  .btn{flex:1;height:110px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:600;position:relative;overflow:hidden;transition:transform .2s,opacity .5s,background .3s,color .3s,box-shadow .3s}
+  .ghost{border:2px solid var(--linha);color:var(--tinta);background:transparent}
+  .visit{background:#D8D4CA;color:#9A978F}
+  .visit.on{background:var(--azul);color:#fff;box-shadow:0 0 0 14px rgba(47,75,255,.18);animation:pulse .6s ease-out}
+  @keyframes pulse{0%{transform:scale(.96)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+  .tap{position:absolute;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.65);transform:scale(0);pointer-events:none}
+  .tap.go{animation:tap .5s ease-out forwards}
+  @keyframes tap{to{transform:scale(14);opacity:0}}
+
+  /* Transição para o site real */
+  #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:20;transition:opacity .35s ease-in}
+  #flash.on{opacity:1}
+
+  /* Tela final */
+  #end{position:absolute;inset:0;background:#fff;color:var(--tinta);display:none;z-index:30;padding:0 90px}
+  #end.show{display:block}
+  .end-kicker{position:absolute;top:300px;left:90px;font-family:"JetBrains Mono",monospace;font-size:28px;letter-spacing:.1em;text-transform:uppercase;color:var(--azul)}
+  .end-copy{position:absolute;top:380px;left:90px;right:90px;font-size:92px;font-weight:700;line-height:1.05;letter-spacing:-0.03em}
+  .end-copy span{color:var(--azul)}
+  .end-field{position:absolute;left:90px;right:90px;top:860px;border:2px solid #E6E6EA;border-radius:36px;padding:40px 48px;display:flex;align-items:center;gap:28px;font-size:36px}
+  .end-field svg{width:48px;height:48px;stroke:#6B6E76;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .end-field .k{color:#6B6E76;width:120px}
+  .end-field .v{font-family:"JetBrains Mono",monospace;color:var(--tinta)}
+  .end-cta{position:absolute;left:90px;right:90px;top:1160px;height:150px;border-radius:999px;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:600;letter-spacing:-0.01em}
+  .end-handle{position:absolute;left:0;right:0;bottom:200px;text-align:center;font-size:36px;font-weight:600}
+  .end-handle small{display:block;font-family:"JetBrains Mono",monospace;font-weight:400;font-size:24px;color:#8A8C93;letter-spacing:.08em;margin-top:14px;text-transform:uppercase}
+  .fade-in > *{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .fade-in.go > *{opacity:1;transform:none}
+  .fade-in.go > *:nth-child(2){transition-delay:.12s}
+  .fade-in.go > *:nth-child(3){transition-delay:.24s}
+  .fade-in.go > *:nth-child(4){transition-delay:.36s}
+  .fade-in.go > *:nth-child(5){transition-delay:.48s}
+
+  /* Ajuda (some na gravação: tecla H) */
+  #help{position:fixed;left:12px;bottom:12px;font:12px/1.4 ui-monospace,monospace;color:#888;background:rgba(0,0,0,.6);padding:8px 10px;border-radius:6px}
+  .nohelp #help{display:none}
+
+  /* A animação é calculada quadro a quadro pelo JavaScript (render por tempo),
+     para gravar em 1080 × 1920 nativo sem depender do relógio da tela. */
+  #camera,.card-top,.row,.ring,.btn,.tap,#flash,.label,.caret,.fade-in > *{transition:none!important;animation:none!important}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="camera">
+    <div class="headline">O campo <em>“Site”</em> do seu negócio está vazio?</div>
+
+    <div class="card" id="card">
+      <div class="card-top">
+        <div class="avatar">SN</div>
+        <div>
+          <div class="name">Seu Negócio</div>
+          <div class="cat">Seu segmento · Seu bairro</div>
+        </div>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span class="k">Endereço</span><span class="v na">Não informado</span>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span class="k">Horário</span><span class="v na">Não informado</span>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          <span class="k">Telefone</span><span class="v na">Não informado</span>
+        </div>
+        <div class="row site" id="siteRow">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span class="k">Site</span>
+          <span class="v"><span id="typed"><span class="dash">—</span></span><span class="caret" id="caret"></span></span>
+          <span class="ring" id="ring"></span>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="btn ghost">Ligar</div>
+        <div class="btn visit" id="visit">Visitar site<span class="tap" id="tap"></span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="label" id="label">Interface fictícia ·<br>demonstração conceitual</div>
+
+  <div id="flash"></div>
+
+  <div id="end">
+    <div class="fade-in" id="endInner">
+      <div class="end-kicker">Romeiro Developer</div>
+      <div class="end-copy">Quer preencher <span>o seu?</span></div>
+      <div class="end-field">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span class="k">Site</span><span class="v">seu-dominio.example</span>
+      </div>
+      <div class="end-cta">Manda SITE no direct</div>
+      <div class="end-handle">@romeiro.developer<small>Sites sob medida para negócios locais</small></div>
+    </div>
+  </div>
+</div>
+
+<div id="help">Espaço: tocar abertura · E: tela final · 1: quadro inicial · T: textos · L: rótulo · H: esconder ajuda</div>
+
+<script>
+  // Escala o palco 1080×1920 para caber na janela, mantendo 9:16.
+  // Numa janela de exatamente 1080×1920 (modo gravação), a escala é 1:1.
+  const stage = document.getElementById('stage');
+  function fit(){
+    const s = Math.min(window.innerWidth/1080, window.innerHeight/1920);
+    stage.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+
+  const $ = id => document.getElementById(id);
+  const URL_TXT = 'seu-dominio.example';
+
+  // Utilidades de animação
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const prog = (t, a, d) => clamp((t - a) / d);
+  const easeOut = p => 1 - Math.pow(1 - p, 3);
+  const easeIn = p => p * p;
+  const easeIO = p => p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2;
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const mix = (c1, c2, p) => 'rgb(' + c1.map((v, i) => Math.round(lerp(v, c2[i], p))).join(',') + ')';
+
+  const dimEls = [document.querySelector('.card-top'), ...document.querySelectorAll('.row:not(.site)'), document.querySelector('.actions .ghost')];
+
+  // Cena 1 — abertura. t em segundos (0 a ~3,5). Mesmos tempos da versão anterior.
+  function renderOpen(t){
+    $('end').classList.remove('show');
+    // 0,30–0,80 s: moldura âmbar se revela da esquerda para a direita
+    const pr = easeOut(prog(t, 0.30, 0.50));
+    $('ring').style.clipPath = 'inset(0 ' + ((1 - pr) * 100).toFixed(2) + '% 0 0 round 26px)';
+    // 0,80–1,30 s: resto da ficha escurece até 35%
+    const pd = prog(t, 0.80, 0.50);
+    dimEls.forEach(e => e.style.opacity = (1 - 0.65 * pd).toFixed(3));
+    // 0,80–1,70 s: câmera aproxima 12%
+    const pz = easeOut(prog(t, 0.80, 0.90));
+    $('camera').style.transform = 'scale(' + (1 + 0.12 * pz).toFixed(4) + ') translateY(' + (-40 * pz).toFixed(2) + 'px)';
+    // 1,10–1,70 s: digitação do domínio fictício
+    if (t < 1.10) $('typed').innerHTML = '<span class="dash">—</span>';
+    else {
+      const step = 0.60 / URL_TXT.length;
+      $('typed').textContent = URL_TXT.slice(0, Math.min(URL_TXT.length, Math.floor((t - 1.10) / step)));
+    }
+    // Cursor piscando (1 s por ciclo)
+    $('caret').style.opacity = (Math.floor(t / 0.5) % 2 === 0) ? 1 : 0;
+    // 1,75 s: botão "Visitar site" acende com pulso
+    const v = $('visit'), pc = prog(t, 1.75, 0.30), pp = prog(t, 1.75, 0.60);
+    v.style.background = mix([216,212,202], [47,75,255], pc);
+    v.style.color = mix([154,151,143], [255,255,255], pc);
+    v.style.boxShadow = '0 0 0 14px rgba(47,75,255,' + (0.18 * pc).toFixed(3) + ')';
+    let sc = 1;
+    if (t >= 1.75 && pp < 1) sc = pp < .6 ? lerp(.96, 1.04, easeOut(pp / .6)) : lerp(1.04, 1, easeOut((pp - .6) / .4));
+    v.style.transform = 'scale(' + sc.toFixed(4) + ')';
+    // 2,40–2,90 s: toque no botão
+    const tp = $('tap'), pt = prog(t, 2.40, 0.50);
+    tp.style.left = 'calc(50% - 20px)'; tp.style.top = 'calc(50% - 20px)';
+    tp.style.transform = 'scale(' + (t < 2.40 ? 0 : 14 * easeOut(pt)).toFixed(3) + ')';
+    tp.style.opacity = t < 2.40 ? 1 : (1 - pt).toFixed(3);
+    // 2,70–3,05 s: flash branco (corte para o site real)
+    $('flash').style.opacity = easeIn(prog(t, 2.70, 0.35)).toFixed(3);
+    // 3,00–3,40 s: rótulo some
+    $('label').style.opacity = (1 - prog(t, 3.00, 0.40)).toFixed(3);
+  }
+
+  // Cena 2 — tela final. t em segundos (0 a ~3).
+  function renderEnd(t){
+    $('end').classList.add('show');
+    $('label').style.opacity = 0;
+    [...$('endInner').children].forEach((el, i) => {
+      const p = easeIO(prog(t, 0.12 * i, 0.60));
+      el.style.opacity = p.toFixed(3);
+      el.style.transform = 'translateY(' + (24 * (1 - p)).toFixed(2) + 'px)';
+    });
+  }
+
+  // Usado pelo script de gravação 1080×1920 (gravar_1080x1920.py)
+  window.__reel = { renderOpen, renderEnd, ready: document.fonts ? document.fonts.ready : Promise.resolve() };
+
+  // Reprodução ao vivo (pré-visualização)
+  let raf = null;
+  function playLive(fn, dur){
+    cancelAnimationFrame(raf);
+    const t0 = performance.now();
+    (function loop(now){
+      const t = (now - t0) / 1000;
+      fn(Math.min(t, dur));
+      if (t < dur) raf = requestAnimationFrame(loop);
+    })(t0);
+  }
+  function reset(){ cancelAnimationFrame(raf); renderOpen(0); }
+
+  document.addEventListener('keydown', e => {
+    if (e.code === 'Space'){ e.preventDefault(); playLive(renderOpen, 3.6); }
+    else if (e.key === '1') reset();
+    else if (e.key === 'e' || e.key === 'E') playLive(renderEnd, 3.0);
+    else if (e.key === 't' || e.key === 'T') stage.classList.toggle('hide-text');
+    else if (e.key === 'l' || e.key === 'L') stage.classList.toggle('hide-label');
+    else if (e.key === 'h' || e.key === 'H') document.body.classList.toggle('nohelp');
+  });
+
+  if (new URLSearchParams(location.search).has('rec')) document.body.classList.add('nohelp');
+  reset();
+</script>
+</body>
+</html>
