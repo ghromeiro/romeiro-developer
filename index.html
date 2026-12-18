@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Romeiro Digital — Sites, sistemas e automações para o seu negócio</title>
-<meta name="description" content="Romeiro Digital é um estúdio de software no Rio de Janeiro. Criamos sites, lojas virtuais, sistemas e automações para negócios de todos os tamanhos venderem mais e trabalharem com menos improviso.">
+<title>Romeiro Digital — Sites e sistemas para negócios que atendem pelo WhatsApp</title>
+<meta name="description" content="Romeiro Digital é um estúdio de software no Rio de Janeiro. Criamos sites, catálogos online, sistemas e automações para negócios locais que atendem e vendem pelo WhatsApp, como oficinas e clínicas.">
 <meta name="theme-color" content="#0B0F1A">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Romeiro Digital">
 <meta property="og:title" content="Romeiro Digital — Tecnologia que organiza seu negócio">
-<meta property="og:description" content="Sites, lojas virtuais, sistemas e automações. Veja funcionando antes de contratar.">
+<meta property="og:description" content="Sites, catálogos online e sistemas para negócios que atendem pelo WhatsApp. Veja demonstrações antes de contratar.">
 <meta property="og:image" content="assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Romeiro Digital","description":"Estúdio de software: sites, lojas virtuais, sistemas e automações.","founder":{"@type":"Person","name":"Gui Romeiro"},"areaServed":"Rio de Janeiro, Brasil","telephone":"+55 22 99216-9395","sameAs":["https://www.instagram.com/romeiro.developer/"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Romeiro Digital","description":"Estúdio de software: sites, catálogos online, sistemas e automações para negócios locais.","founder":{"@type":"Person","name":"Gui Romeiro"},"areaServed":"Rio de Janeiro, Brasil","telephone":"+55 22 99216-9395","sameAs":["https://www.instagram.com/romeiro.developer/"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +53,7 @@ p{margin:0}
 .btn--ghost{background:transparent;color:var(--tinta);border-color:var(--linha)}
 .btn--ghost:hover{border-color:var(--tinta)}
 .btn--sinal{background:var(--sinal);color:var(--tinta)}
-.btn--sinal:hover{background:#d4ff4f}
+.btn--sinal:hover{filter:brightness(1.06)}
 .btn--light{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
 .btn--light:hover{border-color:#fff}
 
@@ -102,7 +102,7 @@ section{padding:112px 0;position:relative}
 .route{background:var(--tinta);border-radius:var(--r-lg);padding:32px;color:var(--nevoa);position:relative;box-shadow:var(--sombra);overflow:hidden}
 .route::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--grafite-2) 1.5px,transparent 2px);background-size:24px 24px}
 .route__step{position:relative;display:grid;grid-template-columns:40px 1fr;gap:16px;padding:18px 0}
-.route__dot{width:40px;height:40px;border-radius:50%;border:2px solid var(--azul);background:var(--tinta);display:grid;place-items:center;font:600 14px var(--display);color:#9DAEFF;position:relative;z-index:1}
+.route__dot{width:40px;height:40px;border-radius:50%;border:2px solid var(--azul);background:var(--tinta);display:grid;place-items:center;font:600 14px var(--display);color:#7D90FF;position:relative;z-index:1}
 .route__step:last-child .route__dot{background:var(--sinal);border-color:var(--sinal);color:var(--tinta)}
 .route__line{position:absolute;left:19px;top:58px;bottom:-18px;width:2px;background:var(--azul);transform-origin:top;transform:scaleY(var(--p,1))}
 .route__step:last-child .route__line{display:none}
@@ -175,7 +175,7 @@ section{padding:112px 0;position:relative}
 .prod__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 .prod__top img{width:40px;height:40px}
 .badge{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--azul-nevoa);color:var(--azul-profundo)}
-.badge--live{background:#DCF5EA;color:#0B6B4C}
+.badge--live{background:var(--nevoa);color:#12805C;border:1px solid var(--linha)}
 .prod h3{font-size:22px;margin-bottom:10px}
 .prod p{color:var(--suave);font-size:15px;flex:1}
 .prod a{margin-top:18px;font-weight:600;font-size:15px;text-decoration:none}
@@ -330,7 +330,7 @@ section{padding:112px 0;position:relative}
 .phone{background:var(--tinta);border-radius:32px;padding:14px;box-shadow:var(--sombra)}
 .phone__top{display:flex;align-items:center;gap:10px;color:#fff;padding:6px 8px 12px;font:600 14px var(--text)}
 .phone__top img{width:28px;height:28px}
-.chat{background:#11182A;border-radius:20px;padding:14px;min-height:300px;display:flex;flex-direction:column;gap:8px}
+.chat{background:#151B2B;border-radius:20px;padding:14px;min-height:300px;display:flex;flex-direction:column;gap:8px}
 .bubble{max-width:88%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.45;color:#F4F6FB;background:#202839;align-self:flex-start;white-space:pre-line;animation:pop .25s ease}
 .bubble--me{background:var(--azul);align-self:flex-end}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}}
@@ -405,7 +405,7 @@ section{padding:112px 0;position:relative}
     <div>
       <span class="mono">Estúdio de software · Rio de Janeiro</span>
       <h1>Tecnologia que organiza seu negócio — <span class="mark">do site ao sistema.</span></h1>
-      <p class="hero__sub">Criamos sites, lojas virtuais, sistemas e automações para negócios de todos os tamanhos — da padaria do bairro à empresa que precisa de um sistema próprio.</p>
+      <p class="hero__sub">Criamos sites, catálogos online, sistemas e automações para negócios locais que atendem e vendem pelo WhatsApp — de oficinas e clínicas ao comércio do bairro.</p>
       <div class="hero__cta">
         <a class="btn btn--primary" href="#diagnostico"><span class="btn__label" data-text="Agendar diagnóstico grátis">Agendar diagnóstico grátis</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
         <a class="btn btn--ghost" href="#projetos"><span class="btn__label" data-text="Ver projetos">Ver projetos</span></a>
@@ -413,18 +413,18 @@ section{padding:112px 0;position:relative}
       <div class="picker" role="group" aria-label="Escolha o seu tipo de negócio">
         <span class="mono">Qual é o seu negócio? Veja o caminho ao lado</span>
         <div class="picker__opts" data-picker>
-          <button type="button" aria-pressed="true" data-biz="loja">Loja</button>
+          <button type="button" aria-pressed="true" data-biz="oficina">Oficina</button>
+          <button type="button" aria-pressed="false" data-biz="clinica">Clínica</button>
+          <button type="button" aria-pressed="false" data-biz="academia">Academia</button>
           <button type="button" aria-pressed="false" data-biz="comida">Padaria ou restaurante</button>
-          <button type="button" aria-pressed="false" data-biz="saude">Clínica ou academia</button>
-          <button type="button" aria-pressed="false" data-biz="servicos">Serviços</button>
-          <button type="button" aria-pressed="false" data-biz="empresa">Empresa</button>
+          <button type="button" aria-pressed="false" data-biz="comercio">Comércio</button>
         </div>
       </div>
     </div>
     <div class="route" aria-live="polite" data-route>
-      <span class="mono route__head" data-route-head>Caminho para uma loja</span>
+      <span class="mono route__head" data-route-head>Caminho para uma oficina</span>
       <div class="route__step"><span class="route__dot">01</span><span class="route__line"></span><div><div class="route__k">Ser encontrado</div><div class="route__v" data-r="0"></div></div></div>
-      <div class="route__step"><span class="route__dot">02</span><span class="route__line"></span><div><div class="route__k">Vender e atender</div><div class="route__v" data-r="1"></div></div></div>
+      <div class="route__step"><span class="route__dot">02</span><span class="route__line"></span><div><div class="route__k">Atender e vender</div><div class="route__v" data-r="1"></div></div></div>
       <div class="route__step"><span class="route__dot">03</span><div><div class="route__k">Organizar</div><div class="route__v" data-r="2"></div></div></div>
       <a class="route__cta" href="#contato" data-route-cta>Quero esse caminho →</a>
     </div></div>
@@ -436,7 +436,7 @@ section{padding:112px 0;position:relative}
   <div class="wrap">
     <div class="pains">
       <article class="pain reveal"><span class="mono">Visibilidade</span><h3>Quem procura no Google não acha você.</h3><p>Ou acha um Instagram sem informações e desiste antes de chamar.</p></article>
-      <article class="pain reveal"><span class="mono">Atendimento</span><h3>Mensagem respondida tarde vira cliente perdido.</h3><p>Fora do horário, ninguém responde, e o cliente fecha com quem respondeu primeiro.</p></article>
+      <article class="pain reveal"><span class="mono">Atendimento</span><h3>Mensagem respondida tarde pode virar cliente perdido.</h3><p>Fora do horário ninguém responde, e o cliente pode procurar outro lugar.</p></article>
       <article class="pain reveal"><span class="mono">Operação</span><h3>Tudo no caderno, na planilha e na memória.</h3><p>Pedidos, clientes e orçamentos espalhados, e o retrabalho que vem junto.</p></article>
     </div>
   </div>
@@ -452,12 +452,12 @@ section{padding:112px 0;position:relative}
     </div>
     <div class="sols">
       <article class="sol sol--main reveal">
-        <span class="mono">Sites e lojas virtuais</span>
-        <h3>Seja encontrado e venda pela internet.</h3>
+        <span class="mono">Sites e catálogos online</span>
+        <h3>Seja encontrado e receba pedidos organizados.</h3>
         <p class="sol__q">“Ninguém me acha, ou meu Instagram não convence.”</p>
         <ul>
           <li>Sites institucionais e landing pages</li>
-          <li>Lojas virtuais e cardápios online</li>
+          <li>Catálogos e cardápios online com pedido pelo WhatsApp</li>
           <li>Design próprio, rápido no celular</li>
           <li>Google configurado e caminho direto para o WhatsApp</li>
         </ul>
@@ -497,21 +497,21 @@ section{padding:112px 0;position:relative}
   <div class="wrap">
     <div class="sec-head">
       <span class="mono">Experimente</span>
-      <h2>Não precisa imaginar. Teste aqui.</h2>
-      <p>Três exemplos do que construímos, funcionando de verdade nesta página. Mexa à vontade.</p>
+      <h2>Veja como funcionaria. Teste aqui.</h2>
+      <p>Três conceitos interativos que simulam soluções que podemos construir para o seu negócio. São demonstrações: nada é enviado nem salvo.</p>
     </div>
     <div class="lab">
       <div class="tabs" role="tablist" aria-label="Demonstrações">
-        <button role="tab" id="t-loja" aria-controls="p-loja" aria-selected="true">Loja virtual<small>Monte um pedido</small></button>
-        <button role="tab" id="t-zap" aria-controls="p-zap" aria-selected="false" tabindex="-1">Lembrete no WhatsApp<small>Veja o cliente confirmar</small></button>
-        <button role="tab" id="t-crm" aria-controls="p-crm" aria-selected="false" tabindex="-1">CRM de vendas<small>Arraste os negócios</small></button>
+        <button role="tab" id="t-zap" aria-controls="p-zap" aria-selected="true">Lembrete no WhatsApp<small>Para clínicas e consultórios</small></button>
+        <button role="tab" id="t-crm" aria-controls="p-crm" aria-selected="false" tabindex="-1">Controle de orçamentos<small>Para oficinas e serviços</small></button>
+        <button role="tab" id="t-loja" aria-controls="p-loja" aria-selected="false" tabindex="-1">Catálogo com pedido<small>Para padarias e comércio</small></button>
       </div>
       <div class="stage">
-        <span class="stage__tag">DEMONSTRAÇÃO</span>
+        <span class="stage__tag">CONCEITO INTERATIVO</span>
 
-        <div class="panel" id="p-loja" role="tabpanel" aria-labelledby="t-loja">
-          <h3>Cardápio que vira pedido no WhatsApp.</h3>
-          <p>Escolha os produtos. O pedido chega pronto no WhatsApp da loja, sem ninguém precisar digitar nada.</p>
+        <div class="panel" id="p-loja" role="tabpanel" aria-labelledby="t-loja" hidden>
+          <h3>Catálogo que monta o pedido para o WhatsApp.</h3>
+          <p>Escolha os produtos e veja a mensagem organizada que seria enviada à loja. Nesta simulação, nada é enviado.</p>
           <div class="shop">
             <div class="products" data-products>
               <div class="product"><div class="product__img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a4 4 0 0 1 4-4h8a4 4 0 0 1 2 7.5V19H6v-4.5A4 4 0 0 1 4 11Z"/></svg></div><b>Pão de fermentação natural</b><span>R$ 18,00</span><button type="button" data-add="Pão de fermentação natural" data-price="18">Adicionar</button></div>
@@ -527,18 +527,18 @@ section{padding:112px 0;position:relative}
           </div>
         </div>
 
-        <div class="panel" id="p-zap" role="tabpanel" aria-labelledby="t-zap" hidden>
-          <h3>O lembrete que reduz faltas.</h3>
-          <p>Preencha como se fosse um cliente seu e veja a mensagem que ele recebe um dia antes. Depois, confirme por ele.</p>
+        <div class="panel" id="p-zap" role="tabpanel" aria-labelledby="t-zap">
+          <h3>Lembrete com confirmação de horário.</h3>
+          <p>Preencha como se fosse um cliente seu e veja a mensagem que ele receberia um dia antes. Depois, simule a resposta. Nenhuma mensagem é enviada.</p>
           <div class="wademo">
             <div>
               <label><span class="mono">Nome do cliente</span><input type="text" value="Ana" maxlength="30" data-z="nome"></label>
               <label><span class="mono">Serviço</span><select data-z="serv"><option>consulta</option><option>aula experimental</option><option>revisão do carro</option><option>corte de cabelo</option></select></label>
               <label><span class="mono">Horário</span><select data-z="hora"><option>08:00</option><option>10:30</option><option selected>14:00</option><option>17:30</option></select></label>
-              <label><span class="mono">Nome do seu negócio</span><input type="text" value="Seu negócio" maxlength="30" data-z="neg"></label>
+              <label><span class="mono">Nome do seu negócio</span><input type="text" value="Clínica Exemplo" maxlength="30" data-z="neg"></label>
             </div>
             <div class="phone">
-              <div class="phone__top"><img src="assets/brand/simbolo-azul.svg" alt=""><span data-z-title>Seu negócio</span></div>
+              <div class="phone__top"><img src="assets/brand/simbolo-azul.svg" alt=""><span data-z-title>Clínica Exemplo</span></div>
               <div class="chat" data-chat aria-live="polite"></div>
             </div>
           </div>
@@ -546,17 +546,17 @@ section{padding:112px 0;position:relative}
 
         <div class="panel" id="p-crm" role="tabpanel" aria-labelledby="t-crm" hidden>
           <h3>Nenhum orçamento esquecido.</h3>
-          <p>Arraste os negócios entre as colunas (ou use as setas). O total de cada etapa se atualiza sozinho.</p>
+          <p>Arraste os orçamentos entre as etapas (ou use as setas) e veja os totais se atualizarem. Exemplo com dados fictícios.</p>
           <div class="board" data-board>
-            <div class="col" data-col="novo"><h4>Novos contatos <em data-count></em></h4>
-              <div class="deal" draggable="true" data-v="1200"><b>Site para padaria</b><span>R$ 1.200</span></div>
-              <div class="deal" draggable="true" data-v="800"><b>Cardápio digital</b><span>R$ 800</span></div>
+            <div class="col" data-col="novo"><h4>Pedidos de orçamento <em data-count></em></h4>
+              <div class="deal" draggable="true" data-v="1200"><b>Revisão completa</b><span>R$ 1.200</span></div>
+              <div class="deal" draggable="true" data-v="800"><b>Troca de pastilhas</b><span>R$ 800</span></div>
             </div>
             <div class="col" data-col="orc"><h4>Orçamento enviado <em data-count></em></h4>
-              <div class="deal" draggable="true" data-v="3500"><b>Sistema de agendamento</b><span>R$ 3.500</span></div>
+              <div class="deal" draggable="true" data-v="3500"><b>Retífica do motor</b><span>R$ 3.500</span></div>
             </div>
-            <div class="col" data-col="ganho"><h4>Fechado <em data-count></em></h4>
-              <div class="deal" draggable="true" data-v="2400"><b>Loja virtual</b><span>R$ 2.400</span></div>
+            <div class="col" data-col="ganho"><h4>Aprovado <em data-count></em></h4>
+              <div class="deal" draggable="true" data-v="2400"><b>Ar-condicionado</b><span>R$ 2.400</span></div>
             </div>
           </div>
           <p class="board__sum" data-boardsum></p>
@@ -569,20 +569,20 @@ section{padding:112px 0;position:relative}
 <!-- SEGMENTOS -->
 <section class="dark" id="segmentos">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head">
       <span class="mono">Para quem</span>
-      <h2>Para todo negócio que quer crescer com tecnologia.</h2>
-      <p>Do comércio de bairro à empresa com operação complexa. Cada projeto parte da rotina real de quem vai usar.</p>
+      <h2>Para negócios locais que atendem e vendem pelo WhatsApp.</h2>
+      <p>Começamos por oficinas e clínicas. Mas o problema é o mesmo em muitos negócios: atendimento, orçamentos e pedidos espalhados no WhatsApp.</p>
     </div>
     <div class="segs">
-      <article class="seg reveal"><span class="seg__n mono">01</span><h3>Comércio e lojas virtuais</h3><p>Loja online, catálogo e pedidos pelo WhatsApp.</p></article>
-      <article class="seg reveal"><span class="seg__n mono">02</span><h3>Alimentação</h3><p>Padarias, restaurantes e delivery: cardápio online, encomendas e pedidos.</p></article>
-      <article class="seg reveal"><span class="seg__n mono">03</span><h3>Saúde e bem-estar</h3><p>Clínicas, consultórios e academias: agendamento e lembretes.</p></article>
-      <article class="seg reveal"><span class="seg__n mono">04</span><h3>Serviços e oficinas</h3><p>Orçamentos, ordens de serviço e aviso de “serviço pronto”.</p></article>
-      <article class="seg reveal"><span class="seg__n mono">05</span><h3>Profissionais e consultorias</h3><p>Site que apresenta, convence e leva para a conversa.</p></article>
-      <article class="seg reveal"><span class="seg__n mono">06</span><h3>Empresas em crescimento</h3><p>Sistemas próprios, CRM, integrações e plataformas.</p></article>
+      <article class="seg"><span class="seg__n mono">01</span><h3>Oficinas e serviços técnicos</h3><p>Orçamentos organizados, ordens de serviço e aviso de “serviço pronto”.</p></article>
+      <article class="seg"><span class="seg__n mono">02</span><h3>Clínicas e consultórios</h3><p>Agendamento online e lembretes com confirmação pelo WhatsApp.</p></article>
+      <article class="seg"><span class="seg__n mono">03</span><h3>Academias e estúdios</h3><p>Aula experimental, planos e aviso antes do vencimento.</p></article>
+      <article class="seg"><span class="seg__n mono">04</span><h3>Padarias e restaurantes</h3><p>Cardápio online com encomendas e pedidos pelo WhatsApp.</p></article>
+      <article class="seg"><span class="seg__n mono">05</span><h3>Comércio local</h3><p>Catálogo online dos produtos, com pedido direto no WhatsApp.</p></article>
+      <article class="seg"><span class="seg__n mono">06</span><h3>Prestadores e consultorias</h3><p>Site que apresenta o serviço e leva para a conversa.</p></article>
     </div>
-    <p class="segs__note reveal">Seu negócio não está na lista? Vale conversar: o que importa é o problema que você quer resolver.</p>
+    <p class="segs__note">Seu negócio não está na lista? Se você atende pelo WhatsApp, vale conversar.</p>
   </div>
 </section>
 
@@ -616,8 +616,8 @@ section{padding:112px 0;position:relative}
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="mono">Projetos</span>
-      <h2>O que já está no ar.</h2>
-      <p>Mostramos só o que existe de verdade: projetos de clientes e os produtos que criamos e mantemos.</p>
+      <h2>Trabalho real, sem enfeite.</h2>
+      <p>Mostramos só o que existe de verdade: trabalho entregue para cliente e os produtos que criamos e mantemos.</p>
     </div>
 
     <article class="case reveal">
@@ -691,7 +691,7 @@ section{padding:112px 0;position:relative}
     <div class="offer reveal">
       <div>
         <span class="mono">Diagnóstico digital gratuito</span>
-        <h2>Descubra o que está travando suas vendas.</h2>
+        <h2>Quer um olhar de fora sobre o seu digital?</h2>
         <p>Uma conversa online de 20 minutos. Analisamos sua presença no Google, Instagram, site e WhatsApp e você recebe três melhorias por escrito. Sem compromisso de contratar.</p>
         <div class="offer__cta">
           <a class="btn btn--sinal" href="https://wa.me/5522992169395?text=Ol%C3%A1%21%20Quero%20agendar%20o%20diagn%C3%B3stico%20digital%20gratuito." target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a>
@@ -722,7 +722,7 @@ section{padding:112px 0;position:relative}
     <div class="about__text">
       <span class="mono" style="color:var(--azul);display:block;margin-bottom:16px">Sobre</span>
       <p>A Romeiro Digital é um estúdio de software enxuto, fundado por Gui Romeiro no Rio de Janeiro.</p>
-      <p>Criamos sites, lojas virtuais, sistemas e automações para negócios que querem vender mais, atender melhor e trabalhar com menos improviso. Você fala direto com quem constrói, vê a solução funcionando antes de contratar e tem suporte depois da entrega.</p>
+      <p>Criamos sites, catálogos online, sistemas e automações para negócios locais que atendem e vendem pelo WhatsApp. Você fala direto com quem constrói, vê uma demonstração antes de contratar e tem suporte depois da entrega.</p>
       <p>Além dos projetos para clientes, desenvolvemos produtos próprios, como o Romeiro Finance e o Romeiro CRM. É assim que mantemos a técnica afiada e testamos as soluções antes de levá-las a você.</p>
       <div class="values">
         <div class="value reveal"><h3>Verdade antes de venda</h3><p>Sem números inventados e sem promessa de resultado garantido.</p></div>
@@ -762,10 +762,11 @@ section{padding:112px 0;position:relative}
         <fieldset>
           <legend class="mono">Seu negócio</legend>
           <div class="chips">
-            <label class="chip"><input type="radio" name="segmento" value="um comércio ou loja" checked><span>Comércio ou loja</span></label>
+            <label class="chip"><input type="radio" name="segmento" value="uma oficina ou serviço técnico" checked><span>Oficina</span></label>
+            <label class="chip"><input type="radio" name="segmento" value="uma clínica ou consultório"><span>Clínica ou consultório</span></label>
+            <label class="chip"><input type="radio" name="segmento" value="uma academia ou estúdio"><span>Academia</span></label>
             <label class="chip"><input type="radio" name="segmento" value="um negócio de alimentação"><span>Alimentação</span></label>
-            <label class="chip"><input type="radio" name="segmento" value="um negócio de saúde ou bem-estar"><span>Saúde ou bem-estar</span></label>
-            <label class="chip"><input type="radio" name="segmento" value="uma empresa de serviços"><span>Serviços</span></label>
+            <label class="chip"><input type="radio" name="segmento" value="um comércio local"><span>Comércio</span></label>
             <label class="chip"><input type="radio" name="segmento" value="outro tipo de negócio"><span>Outro</span></label>
           </div>
         </fieldset>
@@ -774,7 +775,7 @@ section{padding:112px 0;position:relative}
           <div class="chips">
             <label class="chip"><input type="radio" name="tipo" value="o diagnóstico digital gratuito" checked><span>Diagnóstico grátis</span></label>
             <label class="chip"><input type="radio" name="tipo" value="um site"><span>Site</span></label>
-            <label class="chip"><input type="radio" name="tipo" value="uma loja virtual"><span>Loja virtual</span></label>
+            <label class="chip"><input type="radio" name="tipo" value="um catálogo ou cardápio online"><span>Catálogo ou cardápio</span></label>
             <label class="chip"><input type="radio" name="tipo" value="automações e atendimento pelo WhatsApp"><span>Automação e WhatsApp</span></label>
             <label class="chip"><input type="radio" name="tipo" value="um sistema sob medida"><span>Sistema sob medida</span></label>
             <label class="chip"><input type="radio" name="tipo" value="algo que ainda estou definindo"><span>Ainda não sei</span></label>
@@ -809,7 +810,7 @@ section{padding:112px 0;position:relative}
 <footer class="footer">
   <div class="wrap">
     <div class="footer__in">
-      <div><img src="assets/brand/logo-horizontal-negativo.svg" alt="Romeiro Digital" width="210" height="30"><p>Estúdio de software. Sites, lojas virtuais, sistemas e automações.</p></div>
+      <div><img src="assets/brand/logo-horizontal-negativo.svg" alt="Romeiro Digital" width="210" height="30"><p>Estúdio de software. Sites, catálogos online, sistemas e automações para negócios locais.</p></div>
       <nav aria-label="Rodapé"><a href="#solucoes">Soluções</a><a href="#segmentos">Para quem</a><a href="#projetos">Projetos</a><a href="#processo">Processo</a><a href="#sobre">Sobre</a><a href="#faq">Perguntas</a><a href="#contato">Contato</a></nav>
     </div>
     <div class="footer__base"><span>© 2026 Romeiro Digital · Gui Romeiro</span><span>Rio de Janeiro, Brasil</span></div>
@@ -843,13 +844,13 @@ section{padding:112px 0;position:relative}
 
   /* 1 · escolha do negócio muda o caminho */
   const ROUTES = {
-    loja: ["Loja virtual com catálogo, frete e pagamento, aparecendo no Google.", "Pedidos que chegam prontos no WhatsApp e avisos de entrega.", "Estoque, pedidos e clientes num painel só."],
-    comida: ["Cardápio online e perfil no Google com horário e endereço certos.", "Encomendas e pedidos pelo WhatsApp sem anotar à mão.", "Controle de encomendas do dia e dos clientes que voltam."],
-    saude: ["Site que passa confiança e mostra serviços, equipe e localização.", "Agendamento online e lembrete com confirmação por WhatsApp.", "Agenda, histórico e retornos organizados num sistema."],
-    servicos: ["Site com seus serviços e um botão direto para orçamento.", "Orçamentos rápidos e aviso de “serviço pronto” para o cliente.", "Ordens de serviço e CRM para não esquecer nenhum retorno."],
-    empresa: ["Site institucional sólido para vender para outras empresas.", "Automação entre as ferramentas que a equipe já usa.", "Sistema próprio, CRM ou plataforma sob medida."]
+    oficina: ["Site com seus serviços e um botão direto para pedir orçamento.", "Orçamentos organizados e aviso de “serviço pronto” para o cliente.", "Ordens de serviço e controle de orçamentos para nenhum retorno ficar esquecido."],
+    clinica: ["Site que mostra serviços, equipe e localização, com contato direto.", "Agendamento online e lembrete com confirmação pelo WhatsApp.", "Agenda, retornos e histórico de atendimentos organizados."],
+    academia: ["Página com planos, horários e agendamento de aula experimental.", "Aviso antes do vencimento e respostas rápidas às dúvidas comuns.", "Controle de alunos, planos e renovações."],
+    comida: ["Cardápio online e perfil no Google com horário e endereço certos.", "Encomendas e pedidos organizados que chegam pelo WhatsApp.", "Controle das encomendas do dia e dos clientes que voltam."],
+    comercio: ["Catálogo online com seus produtos, aparecendo no Google.", "Pedidos organizados que chegam pelo WhatsApp, com itens e total.", "Controle de pedidos e clientes num painel só."]
   };
-  const NAMES = { loja: "uma loja", comida: "uma padaria ou restaurante", saude: "uma clínica ou academia", servicos: "uma empresa de serviços", empresa: "uma empresa" };
+  const NAMES = { oficina: "uma oficina", clinica: "uma clínica", academia: "uma academia", comida: "uma padaria ou restaurante", comercio: "um comércio local" };
   const route = $("[data-route]");
   const setRoute = k => {
     const apply = () => {
@@ -859,11 +860,11 @@ section{padding:112px 0;position:relative}
     };
     if (RM) apply(); else { route.classList.add("is-swap"); setTimeout(apply, 180); }
     $$("[data-picker] button").forEach(b => b.setAttribute("aria-pressed", b.dataset.biz === k));
-    const map = { loja: "um comércio ou loja", comida: "um negócio de alimentação", saude: "um negócio de saúde ou bem-estar", servicos: "uma empresa de serviços", empresa: "outro tipo de negócio" };
+    const map = { oficina: "uma oficina ou serviço técnico", clinica: "uma clínica ou consultório", academia: "uma academia ou estúdio", comida: "um negócio de alimentação", comercio: "um comércio local" };
     const r = $(`[name="segmento"][value="${map[k]}"]`); if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
   };
   $$("[data-picker] button").forEach(b => b.addEventListener("click", () => setRoute(b.dataset.biz)));
-  setRoute("loja");
+  setRoute("oficina");
 
   /* 2 · abas das demonstrações (setas do teclado funcionam) */
   const tabs = $$('[role="tab"]');
@@ -926,7 +927,7 @@ section{padding:112px 0;position:relative}
     cols.forEach(c => { const ds = $$(".deal", c); c.querySelector("[data-count]").textContent = brl(ds.reduce((a, d) => a + +d.dataset.v, 0)); });
     const won = $$('[data-col="ganho"] .deal', board).reduce((a, d) => a + +d.dataset.v, 0);
     const all = $$(".deal", board).reduce((a, d) => a + +d.dataset.v, 0);
-    $("[data-boardsum]").innerHTML = `Fechado: <b>${brl(won)}</b> de ${brl(all)} em negociação. Exemplo com valores fictícios.`;
+    $("[data-boardsum]").innerHTML = `Aprovado: <b>${brl(won)}</b> de ${brl(all)} em orçamentos. Valores fictícios.`;
   };
   const move = (deal, dir) => { const i = cols.indexOf(deal.parentElement) + dir; if (cols[i]) { cols[i].appendChild(deal); sum(); deal.querySelector(dir > 0 ? "[data-mv='1']" : "[data-mv='-1']")?.focus(); } };
   $$(".deal", board).forEach(d => {
