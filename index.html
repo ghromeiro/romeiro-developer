@@ -63,18 +63,20 @@ p{margin:0}
 .header__in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
 .header__logo img{height:32px;width:auto}
 .nav{display:flex;gap:28px}
-.nav a{color:var(--tinta);text-decoration:none;font-weight:500;font-size:15px}
+.nav a{color:var(--tinta);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+.header .btn{white-space:nowrap}
 .nav a:hover{color:var(--azul)}
 .header .btn{padding:11px 18px;font-size:14px}
 .menu-btn{display:none;background:none;border:1px solid var(--linha);border-radius:10px;width:44px;height:44px;cursor:pointer}
 .menu-btn span{display:block;width:18px;height:2px;background:var(--tinta);margin:4px auto;border-radius:2px}
-@media (max-width:900px){
+@media (max-width:1120px){
   .nav{position:fixed;inset:72px 0 auto 0;background:var(--nevoa);flex-direction:column;gap:0;padding:8px 24px 24px;border-bottom:1px solid var(--linha);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.2s}
   .nav.is-open{transform:none;opacity:1;pointer-events:auto}
   .nav a{padding:14px 0;border-bottom:1px solid var(--linha);font-size:17px}
   .menu-btn{display:block}
   .header .btn{display:none}
 }
+@media (min-width:1121px) and (max-width:1240px){.nav{gap:20px}}
 
 /* seções */
 section{padding:112px 0;position:relative}
