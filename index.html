@@ -375,6 +375,21 @@ section{padding:112px 0;position:relative}
 .browser__ctrl button{font:500 13px var(--text);padding:8px 12px;border-radius:999px;border:1px solid var(--linha);background:#fff;cursor:pointer;color:var(--tinta)}
 .browser__ctrl button:hover{border-color:var(--tinta)}
 @media (prefers-reduced-motion:reduce){.bubble{animation:none}}
+.sols--3{grid-template-columns:repeat(3,1fr)}
+.sols--3 h3{font-size:26px!important}
+.sols__note{margin-top:16px;color:var(--suave);font-size:15px}
+.about-mini{border:1px solid var(--linha-esc);border-radius:var(--r-lg);padding:24px;background:var(--grafite)}
+.about-mini .mono{color:var(--sinal)}
+.about-mini p{margin-top:8px;color:var(--nevoa);font-size:15px}
+@media (max-width:900px){.sols--3{grid-template-columns:1fr}}
+@media (max-width:1120px){.nav a{font-size:17px}}
+@media (max-width:700px){
+  .offer ol,.case dl,.browser__ctrl,.prods__label p{display:none}
+  .prod p{display:none}.prod{padding:20px}.prod__top{margin-bottom:10px}.prod a{margin-top:10px}
+  .values{display:none}.about__text p{font-size:17px}.about__text p:first-child{font-size:21px}
+  .hero{padding-bottom:56px}.route{padding:24px}
+  section{padding:64px 0}
+}
 </style>
 </head>
 <body>
@@ -385,10 +400,8 @@ section{padding:112px 0;position:relative}
     <a class="header__logo" href="#inicio" aria-label="Romeiro Digital, início"><img src="assets/brand/logo-horizontal.svg" alt="Romeiro Digital" width="220" height="32"></a>
     <nav class="nav" id="menu" aria-label="Principal" data-nav>
       <a href="#solucoes">Soluções</a>
-      <a href="#segmentos">Para quem</a>
-      <a href="#projetos">Projetos</a>
       <a href="#experimente">Experimente</a>
-      <a href="#processo">Processo</a>
+      <a href="#projetos">Projetos</a>
       <a href="#sobre">Sobre</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -431,66 +444,33 @@ section{padding:112px 0;position:relative}
   </div>
 </section>
 
-<!-- DORES -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="pains">
-      <article class="pain reveal"><span class="mono">Visibilidade</span><h3>Quem procura no Google não acha você.</h3><p>Ou acha um Instagram sem informações e desiste antes de chamar.</p></article>
-      <article class="pain reveal"><span class="mono">Atendimento</span><h3>Mensagem respondida tarde pode virar cliente perdido.</h3><p>Fora do horário ninguém responde, e o cliente pode procurar outro lugar.</p></article>
-      <article class="pain reveal"><span class="mono">Operação</span><h3>Tudo no caderno, na planilha e na memória.</h3><p>Pedidos, clientes e orçamentos espalhados, e o retrabalho que vem junto.</p></article>
-    </div>
-  </div>
-</section>
-
 <!-- SOLUÇÕES -->
-<section id="solucoes" style="padding-top:24px">
+<section id="solucoes" style="padding-top:8px">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head">
       <span class="mono">Soluções</span>
       <h2>Do site ao sistema, no mesmo lugar.</h2>
-      <p>Você não precisa contratar o site com uma pessoa, o sistema com outra e torcer para tudo conversar. Começamos pelo que mais pesa hoje e evoluímos junto com o seu negócio.</p>
     </div>
-    <div class="sols">
-      <article class="sol sol--main reveal">
-        <span class="mono">Sites e catálogos online</span>
-        <h3>Seja encontrado e receba pedidos organizados.</h3>
-        <p class="sol__q">“Ninguém me acha, ou meu Instagram não convence.”</p>
-        <ul>
-          <li>Sites institucionais e landing pages</li>
-          <li>Catálogos e cardápios online com pedido pelo WhatsApp</li>
-          <li>Design próprio, rápido no celular</li>
-          <li>Google configurado e caminho direto para o WhatsApp</li>
-        </ul>
-        <div class="sol__foot"><a class="btn btn--sinal" href="#contato"><span class="btn__label" data-text="Quero um site">Quero um site</span></a></div>
+    <div class="sols sols--3">
+      <article class="sol sol--main">
+        <span class="mono">Sites e catálogos</span>
+        <h3>Seja encontrado.</h3>
+        <ul><li>Site rápido no celular</li><li>Catálogo ou cardápio com pedido pelo WhatsApp</li><li>Google configurado</li></ul>
       </article>
-      <article class="sol sol--dark reveal">
+      <article class="sol sol--dark">
         <span class="mono">Sistemas e automações</span>
-        <h3>Atenda mais rápido e organize a operação.</h3>
-        <p class="sol__q">“Perco cliente por demora e vivo apagando incêndio.”</p>
-        <ul>
-          <li>Agendamento online e lembretes por WhatsApp</li>
-          <li>CRM para não esquecer orçamentos e retornos</li>
-          <li>Pedidos, estoque e ordens de serviço</li>
-          <li>Automações entre as ferramentas que você já usa</li>
-        </ul>
-        <div class="sol__foot"><a class="btn btn--primary" href="#diagnostico"><span class="btn__label" data-text="Ver se faz sentido">Ver se faz sentido</span></a></div>
+        <h3>Atenda mais rápido.</h3>
+        <ul><li>Agendamento e lembretes</li><li>Controle de orçamentos e CRM</li><li>Ordens de serviço</li></ul>
       </article>
-      <article class="sol reveal">
-        <span class="mono">Produtos sob medida</span>
-        <h3>O sistema do seu jeito.</h3>
-        <p class="sol__q">“Preciso de algo que não existe pronto.”</p>
-        <ul><li>Aplicações web e painéis de gestão</li><li>Plataformas SaaS com login e assinatura</li><li>Integrações entre sistemas</li></ul>
-      </article>
-      <article class="sol reveal">
-        <span class="mono">Cuidado mensal</span>
-        <h3>E depois que ficar pronto?</h3>
-        <p class="sol__q">“Não quero ficar sozinho com isso.”</p>
-        <ul><li>Hospedagem e domínio</li><li>Manutenção e ajustes</li><li>Suporte e evolução contínua</li></ul>
+      <article class="sol">
+        <span class="mono">Sob medida</span>
+        <h3>Do seu jeito.</h3>
+        <ul><li>Sistemas e painéis próprios</li><li>Plataformas com login e assinatura</li><li>Integrações</li></ul>
       </article>
     </div>
+    <p class="sols__note">Depois da entrega, hospedagem, manutenção e suporte mensal, se você quiser.</p>
   </div>
 </section>
-
 
 <!-- EXPERIMENTE -->
 <section id="experimente" style="padding-top:24px">
@@ -566,51 +546,6 @@ section{padding:112px 0;position:relative}
   </div>
 </section>
 
-<!-- SEGMENTOS -->
-<section class="dark" id="segmentos">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="mono">Para quem</span>
-      <h2>Para negócios locais que atendem e vendem pelo WhatsApp.</h2>
-      <p>Começamos por oficinas e clínicas. Mas o problema é o mesmo em muitos negócios: atendimento, orçamentos e pedidos espalhados no WhatsApp.</p>
-    </div>
-    <div class="segs">
-      <article class="seg"><span class="seg__n mono">01</span><h3>Oficinas e serviços técnicos</h3><p>Orçamentos organizados, ordens de serviço e aviso de “serviço pronto”.</p></article>
-      <article class="seg"><span class="seg__n mono">02</span><h3>Clínicas e consultórios</h3><p>Agendamento online e lembretes com confirmação pelo WhatsApp.</p></article>
-      <article class="seg"><span class="seg__n mono">03</span><h3>Academias e estúdios</h3><p>Aula experimental, planos e aviso antes do vencimento.</p></article>
-      <article class="seg"><span class="seg__n mono">04</span><h3>Padarias e restaurantes</h3><p>Cardápio online com encomendas e pedidos pelo WhatsApp.</p></article>
-      <article class="seg"><span class="seg__n mono">05</span><h3>Comércio local</h3><p>Catálogo online dos produtos, com pedido direto no WhatsApp.</p></article>
-      <article class="seg"><span class="seg__n mono">06</span><h3>Prestadores e consultorias</h3><p>Site que apresenta o serviço e leva para a conversa.</p></article>
-    </div>
-    <p class="segs__note">Seu negócio não está na lista? Se você atende pelo WhatsApp, vale conversar.</p>
-  </div>
-</section>
-
-<!-- CALCULADORA -->
-<section class="dark" id="calculadora" style="border-top:1px solid var(--linha-esc)">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="mono">Calculadora</span>
-      <h2>Quanto custa não responder a tempo?</h2>
-      <p>Coloque os números do seu negócio. A conta é feita só aqui na sua tela.</p>
-    </div>
-    <div class="calc">
-      <div class="calc__in">
-        <div class="calc__row"><label for="c1">Contatos ou agendamentos por semana <output data-o="c1"></output></label><input id="c1" type="range" min="5" max="300" step="5" value="40"></div>
-        <div class="calc__row"><label for="c2">Quantos se perdem (sem resposta, desistência ou falta) <output data-o="c2"></output></label><input id="c2" type="range" min="1" max="60" step="1" value="15"></div>
-        <div class="calc__row"><label for="c3">Valor médio de cada venda ou atendimento <output data-o="c3"></output></label><input id="c3" type="range" min="10" max="1000" step="10" value="120"></div>
-      </div>
-      <div class="calc__out" aria-live="polite">
-        <span class="mono">Estimativa de perda por mês</span>
-        <div class="calc__big" data-loss>R$ 0</div>
-        <p data-losstxt></p>
-        <a class="btn" href="#diagnostico">Ver como reduzir isso</a>
-        <small>Conta simples: contatos × perda × valor médio × 4,3 semanas. É uma estimativa com os seus números, não uma promessa de resultado.</small>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- PROJETOS -->
 <section id="projetos">
   <div class="wrap">
@@ -667,46 +602,6 @@ section{padding:112px 0;position:relative}
   </div>
 </section>
 
-<!-- PROCESSO -->
-<section id="processo" style="background:var(--sup);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="mono">Processo</span>
-      <h2>Do primeiro contato ao sistema funcionando.</h2>
-      <p>Você sabe o que vai receber, quanto custa e quando fica pronto antes de começarmos.</p>
-    </div>
-    <ol class="steps" data-steps>
-      <li class="step reveal"><h3>Diagnóstico</h3><p>Entendemos o negócio, a rotina e onde você perde tempo ou clientes.</p></li>
-      <li class="step reveal"><h3>Proposta</h3><p>Escopo, prazo e valor por escrito, com uma demonstração do que será feito.</p></li>
-      <li class="step reveal"><h3>Construção</h3><p>Design e desenvolvimento em etapas, com prévias para você aprovar.</p></li>
-      <li class="step reveal"><h3>Entrega</h3><p>Publicação, testes e orientação para você e sua equipe usarem.</p></li>
-      <li class="step reveal"><h3>Cuidado</h3><p>Suporte, ajustes e evolução contínua no plano mensal.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- DIAGNÓSTICO -->
-<section id="diagnostico">
-  <div class="wrap">
-    <div class="offer reveal">
-      <div>
-        <span class="mono">Diagnóstico digital gratuito</span>
-        <h2>Quer um olhar de fora sobre o seu digital?</h2>
-        <p>Uma conversa online de 20 minutos. Analisamos sua presença no Google, Instagram, site e WhatsApp e você recebe três melhorias por escrito. Sem compromisso de contratar.</p>
-        <div class="offer__cta">
-          <a class="btn btn--sinal" href="https://wa.me/5522992169395?text=Ol%C3%A1%21%20Quero%20agendar%20o%20diagn%C3%B3stico%20digital%20gratuito." target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a>
-          <a class="btn btn--light" href="#contato">Montar mensagem</a>
-        </div>
-      </div>
-      <ol>
-        <li><b>1</b>Você conta como funciona seu atendimento hoje.</li>
-        <li><b>2</b>Olhamos seus canais e onde o cliente se perde.</li>
-        <li><b>3</b>Você recebe as três melhorias mais importantes, por escrito.</li>
-      </ol>
-    </div>
-  </div>
-</section>
-
 <!-- SOBRE -->
 <section id="sobre" style="padding-top:24px">
   <div class="wrap about">
@@ -734,17 +629,24 @@ section{padding:112px 0;position:relative}
   </div>
 </section>
 
-<!-- FAQ -->
-<section id="faq" style="padding-top:24px">
+<!-- DIAGNÓSTICO -->
+<section id="diagnostico">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="mono">Perguntas frequentes</span><h2>Antes de conversar.</h2></div>
-    <div class="faq">
-      <details><summary>Quanto custa?</summary><p>Depende do que o seu negócio precisa. Depois do diagnóstico, você recebe uma proposta por escrito com escopo, prazo e valor, antes de qualquer compromisso.</p></details>
-      <details><summary>Preciso fazer tudo de uma vez?</summary><p>Não. A maioria dos negócios começa pelo que mais pesa hoje (um site ou os lembretes automáticos, por exemplo) e evolui por etapas.</p></details>
-      <details><summary>Vocês atendem fora do Rio de Janeiro?</summary><p>Sim. Todo o atendimento é online, por chamada e WhatsApp.</p></details>
-      <details><summary>O que acontece depois da entrega?</summary><p>Você pode contratar o plano mensal de cuidado, que inclui hospedagem, manutenção, ajustes e suporte. Se preferir seguir sozinho, entregamos tudo documentado.</p></details>
-      <details><summary>E os dados dos meus clientes?</summary><p>Usamos ferramentas com controle de acesso e seguimos boas práticas de segurança e da LGPD. Os dados do seu negócio continuam sendo seus.</p></details>
-      <details><summary>Já tenho um site ou sistema. Dá para aproveitar?</summary><p>Na maioria dos casos, sim. No diagnóstico avaliamos o que vale manter, melhorar ou integrar.</p></details>
+    <div class="offer reveal">
+      <div>
+        <span class="mono">Diagnóstico digital gratuito</span>
+        <h2>Quer um olhar de fora sobre o seu digital?</h2>
+        <p>Uma conversa online de 20 minutos. Analisamos sua presença no Google, Instagram, site e WhatsApp e você recebe três melhorias por escrito. Sem compromisso de contratar. Se fizer sentido, você recebe uma proposta com escopo, prazo e valor por escrito.</p>
+        <div class="offer__cta">
+          <a class="btn btn--sinal" href="https://wa.me/5522992169395?text=Ol%C3%A1%21%20Quero%20agendar%20o%20diagn%C3%B3stico%20digital%20gratuito." target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a>
+          <a class="btn btn--light" href="#contato">Montar mensagem</a>
+        </div>
+      </div>
+      <ol>
+        <li><b>1</b>Você conta como funciona seu atendimento hoje.</li>
+        <li><b>2</b>Olhamos seus canais e onde o cliente se perde.</li>
+        <li><b>3</b>Você recebe as três melhorias mais importantes, por escrito.</li>
+      </ol>
     </div>
   </div>
 </section>
@@ -811,7 +713,7 @@ section{padding:112px 0;position:relative}
   <div class="wrap">
     <div class="footer__in">
       <div><img src="assets/brand/logo-horizontal-negativo.svg" alt="Romeiro Digital" width="210" height="30"><p>Estúdio de software. Sites, catálogos online, sistemas e automações para negócios locais.</p></div>
-      <nav aria-label="Rodapé"><a href="#solucoes">Soluções</a><a href="#segmentos">Para quem</a><a href="#projetos">Projetos</a><a href="#processo">Processo</a><a href="#sobre">Sobre</a><a href="#faq">Perguntas</a><a href="#contato">Contato</a></nav>
+      <nav aria-label="Rodapé"><a href="#solucoes">Soluções</a><a href="#experimente">Experimente</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#diagnostico">Diagnóstico</a><a href="#contato">Contato</a></nav>
     </div>
     <div class="footer__base"><span>© 2026 Romeiro Digital · Gui Romeiro</span><span>Rio de Janeiro, Brasil</span></div>
   </div>
@@ -963,6 +865,7 @@ section{padding:112px 0;position:relative}
 
   /* 3 · calculadora */
   const c1 = $("#c1"), c2 = $("#c2"), c3 = $("#c3");
+  if (c1) {
   const calc = () => {
     const per = +c1.value, pct = +c2.value, v = +c3.value;
     $('[data-o="c1"]').textContent = per; $('[data-o="c2"]').textContent = pct + "%"; $('[data-o="c3"]').textContent = brl(v);
@@ -971,6 +874,7 @@ section{padding:112px 0;position:relative}
     $("[data-losstxt]").textContent = `Cerca de ${Math.round(lost)} oportunidades por mês que não viram venda ou atendimento.`;
   };
   [c1, c2, c3].forEach(i => i.addEventListener("input", calc)); calc();
+  }
 
   /* 4 · navegador do case: rolar, arrastar e atalhos */
   const view = $("[data-view]"), browser = $("[data-browser]");
